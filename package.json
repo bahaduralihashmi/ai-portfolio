@@ -1,0 +1,5 @@
+{
+  "name": "ai-portfolio",
+  "private": true,
+  "description": "Static portfolio site with one serverless function for the contact form"
+}
