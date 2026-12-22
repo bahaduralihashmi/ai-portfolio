@@ -83,11 +83,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  :root .hero .btns .btn{padding:0 12px}
  :root .float{width:52px;height:52px;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}
  :root .float svg{width:26px;height:26px}
- :root footer{padding-bottom:84px}
- :root .fr{flex-direction:column;align-items:flex-start;gap:18px}
- :root .soc{flex-wrap:wrap}
- :root .copy{flex-direction:column;gap:6px;margin-top:26px}
- :root .copy span{overflow-wrap:anywhere}
+ :root footer{padding-bottom:80px}
  :root #brief .btn{width:100%}
  :root #brief>div[style*="flex"]{flex-direction:column}
  :root .pmeta h3{font-size:21px}
@@ -607,17 +603,34 @@ button[disabled]{opacity:.6;cursor:wait}
 .qf input:focus{box-shadow:none}
 .qf a{flex:none}
 @media(max-width:480px){.qf{flex-direction:column}}
-footer{border-top:1px solid var(--line);padding-top:56px;overflow:hidden}
-.fr{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
-.fr h3{font-size:clamp(30px,4vw,44px)}
-.fl{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
-.fl a{color:var(--mute);text-decoration:none;font-size:15px}.fl a:hover{color:#fff}
-.soc{display:flex;gap:10px}
-.soc a{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .3s}
-.soc a:hover{background:var(--red)}
+footer{border-top:1px solid var(--line);padding-top:clamp(48px,7vw,72px);padding-bottom:88px;overflow:hidden;position:relative}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+.fbrand p{color:var(--mute);margin:16px 0 18px;max-width:34em;font-size:15px}
+.fstatus{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#ddd;border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:6px 12px}
+.fstatus::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--wa);box-shadow:0 0 10px var(--wa)}
+.fcol{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.fcol h4{margin:6px 0 10px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);font-weight:500}
+.fcol a,.fcol span{color:#d6d6d8;text-decoration:none;font-size:15px;min-height:36px;display:inline-flex;align-items:center}
+.fcol span{color:var(--mute)}
+.fcol a:hover{color:#fff}
+.fmail{overflow-wrap:anywhere}
+.nowrap{white-space:nowrap}
+.fcta{margin-top:8px;font-weight:600;color:#fff!important;border-bottom:1px solid rgba(255,255,255,.35)}
+.fbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:clamp(32px,5vw,48px);padding-top:24px;border-top:1px solid var(--line)}
+.soc{display:flex;gap:10px;flex-wrap:wrap}
+.soc a{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .3s,color .3s}
+.soc a:hover{background:#fff;color:#111}
 .soc svg{width:18px;height:18px;fill:currentColor}
-.copy{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#6f6f71;font-size:13px;margin-top:36px}
-.giant{font-size:clamp(70px,17vw,250px);font-weight:700;letter-spacing:-.04em;line-height:.8;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22);margin-top:30px;will-change:transform;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.05));-webkit-background-clip:text;background-clip:text}
+.totop{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:var(--ink);font:600 14px "Inter Tight",sans-serif;cursor:pointer;transition:background .3s,border-color .3s}
+.totop:hover{background:rgba(255,255,255,.08);border-color:#fff}
+.totop svg{width:16px;height:16px}
+.copy{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;color:#6f6f71;font-size:13px;margin-top:20px}
+.giant{display:block;width:100%;height:auto;margin-top:clamp(18px,3vw,32px);margin-bottom:-.6%;overflow:visible}
+.giant text{font:700 120px "Inter Tight",system-ui,sans-serif;fill:url(#gw);stroke:rgba(255,255,255,.18);stroke-width:1}
+.js .giant text{opacity:0;transform:translateY(40px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.js .giant.in text{opacity:1;transform:none}
+@media(max-width:900px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fbrand{grid-column:1/-1}}
+@media(max-width:520px){.fgrid{grid-template-columns:minmax(0,1fr);gap:26px}.fbar{flex-direction:column;align-items:flex-start}.copy{flex-direction:column}}
 .float{position:fixed;right:18px;bottom:18px;z-index:50;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#04200f;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .float::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:ring 2.2s infinite}
 @keyframes ring{to{transform:scale(1.6);opacity:0}}
@@ -626,18 +639,39 @@ footer{border-top:1px solid var(--line);padding-top:56px;overflow:hidden}
 <template id="cta"><div class="cta"><div class="wrap"><div class="ctab rv"><div class="tiles" style="--mx:50%;--my:0%"></div><div><h2>Let's build something <b>intelligent.</b></h2><p>Describe your project in one line, or <a href="#contact" style="color:#fff">send a full enquiry</a>.</p><div class="qf"><input class="qin" aria-label="Your project in one line" placeholder="e.g. A chatbot for my clothing store"><a class="btn w qgo" href="https://wa.me/923034572298" target="_blank" rel="noopener">Let's talk</a></div></div></div></div></div></template>
 
 <footer><div class="wrap">
-  <div class="fr">
-    <div><h3>Bahadur Ali</h3><div class="fl"><a href="#services">Services</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></div></div>
-    <div class="soc">
+  <div class="fgrid">
+    <div class="fbrand">
+      <a class="logo" href="#home"><i>BA</i>Bahadur Ali</a>
+      <p>AI engineer in Lahore building custom AI models, computer vision, chatbots and edge AI for businesses worldwide.</p>
+      <span class="fstatus">Taking new client projects</span>
+    </div>
+    <div class="fcol" role="navigation" aria-label="Footer">
+      <h4>Pages</h4>
+      <a href="#home">Home</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </div>
+    <div class="fcol">
+      <h4>Contact</h4>
+      <a href="mailto:bahaduralihashmi@gmail.com" class="fmail">bahaduralihashmi@gmail.com</a>
+      <a class="wa-link nowrap" href="https://wa.me/923034572298" target="_blank" rel="noopener">WhatsApp +92&nbsp;303&nbsp;4572298</a>
+      <span>Lahore, Pakistan · PKT (UTC+5)</span>
+      <a href="#contact" class="fcta">Start a project →</a>
+    </div>
+  </div>
+  <div class="fbar">
+    <div class="soc" aria-label="Find me online">
       <a href="mailto:bahaduralihashmi@gmail.com" aria-label="Email bahaduralihashmi@gmail.com"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
       <a href="https://github.com/bahaduralihashmi" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
       <a href="https://www.linkedin.com/in/generatewithali/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5z"/></svg></a>
       <a href="https://huggingface.co/embedingHF" target="_blank" rel="noopener" aria-label="Hugging Face"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.3"/><circle cx="15" cy="10" r="1.3"/><path d="M8 14c1 2 2.4 3 4 3s3-1 4-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
       <a class="wa-link" href="https://wa.me/923034572298" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.5-8.5z"/></svg></a>
     </div>
+    <button class="totop" type="button" id="toTop">Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
-  <div class="copy"><span>© 2026 Bahadur Ali · GenerateWithAli · Lahore, Pakistan</span><span>bahaduralihashmi@gmail.com · WhatsApp +92 303 4572298</span></div>
-  <div class="giant" id="giant">BAHADUR ALI · BAHADUR ALI</div>
+  <div class="copy"><span>© 2026 Bahadur Ali · GenerateWithAli</span><span>Designed and built by Bahadur Ali</span></div>
+  <svg class="giant" id="giant" viewBox="0 0 1000 132" role="img" aria-label="Bahadur Ali">
+    <defs><linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient></defs>
+    <text x="500" y="118" text-anchor="middle" textLength="992" lengthAdjust="spacingAndGlyphs">BAHADUR ALI</text>
+  </svg>
 </div></footer>
 <a class="float wa-link" href="https://wa.me/923034572298" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2.1c-.2-.3 0-.5.1-.6l.5-.5.3-.5v-.5L9.3 7c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c.6.3 1.1.4 1.5.5a3.6 3.6 0 0 0 1.6.1 2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3l-.7-.5zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.5-8.5z"/></svg></a>
 
@@ -785,8 +819,8 @@ if(fine&&!reduce){
 
 /* footer wordmark parallax */
 const giant=$('giant');
-function onScroll(){const r=giant.getBoundingClientRect(),p=1-Math.min(1,Math.max(0,r.top/innerHeight));giant.style.transform=`translateX(${-p*22}%)`}
-if(!reduce)addEventListener('scroll',onScroll,{passive:true});
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){giant.classList.add('in');o.disconnect()}},{threshold:.2}).observe(giant);
+$('toTop').addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
 
 /* ticking counters in ESP mockup */
 setInterval(()=>{document.querySelectorAll('.view.on .cin').forEach(c=>c.textContent=+c.textContent+1);document.querySelectorAll('.view.on .cout').forEach(c=>{if(Math.random()>.4)c.textContent=+c.textContent+1})},3000);
